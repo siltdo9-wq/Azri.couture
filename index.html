@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AZRI Couture | Styliste à Liège - Caftans & Couture Sur Mesure</title>
+    <meta name="description" content="AZRI Couture à Liège - Spécialiste en caftans, couture sur mesure, retouches et location de robes traditionnelles. Prenez rendez-vous par message privé.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'terracotta': '#C65D3B',
+                        'terracotta-light': '#E07A5F',
+                        'terracotta-dark': '#A84A2F',
+                        'sand': '#F2E8DF',
+                        'sand-dark': '#D4C4B0',
+                        'deep-red': '#8B2635',
+                        'gold': '#D4AF37',
+                    },
+                    fontFamily: {
+                        'serif': ['Playfair Display', 'serif'],
+                        'sans': ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.8s ease-out',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        .gradient-text {
+            background: linear-gradient(135deg, #C65D3B 0%, #8B2635 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-pattern {
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(198, 93, 59, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(139, 38, 53, 0.1) 0%, transparent 50%);
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .image-reveal {
+            overflow: hidden;
+        }
+        
+        .image-reveal img {
+            transition: transform 0.6s ease;
+        }
+        
+        .image-reveal:hover img {
+            transform: scale(1.05);
+        }
+        
+        .smooth-scroll {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 bg-sand antialiased smooth-scroll">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center gap-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-terracotta to-deep-red rounded-full flex items-center justify-center text-white font-serif font-bold text-lg">
+                        A
+                    </div>
+                    <span class="font-serif text-2xl font-bold text-gray-900 tracking-wider">AZRI</span>
+                </div>
+                
+                <div class="hidden md:flex space-x-8">
+                    <a href="#accueil" class="text-gray-700 hover:text-terracotta transition-colors font-medium">Accueil</a>
+                    <a href="#services" class="text-gray-700 hover:text-terracotta transition-colors font-medium">Services</a>
+                    <a href="#galerie" class="text-gray-700 hover:text-terracotta transition-colors font-medium">Galerie</a>
+                    <a href="#location" class="text-gray-700 hover:text-terracotta transition-colors font-medium">Location</a>
+                    <a href="#contact" class="text-gray-700 hover:text-terracotta transition-colors font-medium">Contact</a>
+                </div>
+                
+                <div class="flex items-center gap-4">
+                    <a href="https://instagram.com/azri.couture" target="_blank" class="text-gray-600 hover:text-terracotta transition-colors">
+                        <i data-lucide="instagram" class="w-6 h-6"></i>
+                    </a>
+                    <button onclick="scrollToContact()" class="hidden md:block bg-terracotta hover:bg-terracotta-dark text-white px-6 py-2 rounded-full transition-all transform hover:scale-105 font-medium">
+                        Prendre RDV
+                    </button>
+                    <button onclick="toggleMobileMenu()" class="md:hidden text-gray-700">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white/95 backdrop-blur-md border-t">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#accueil" class="block px-3 py-2 text-gray-700 hover:text-terracotta">Accueil</a>
+                <a href="#services" class="block px-3 py-2 text-gray-700 hover:text-terracotta">Services</a>
+                <a href="#galerie" class="block px-3 py-2 text-gray-700 hover:text-terracotta">Galerie</a>
+                <a href="#location" class="block px-3 py-2 text-gray-700 hover:text-terracotta">Location</a>
+                <a href="#contact" class="block px-3 py-2 text-terracotta font-medium">Prendre RDV</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="accueil" class="relative min-h-screen flex items-center justify-center hero-pattern pt-20 overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <div class="absolute top-20 left-10 w-72 h-72 bg-terracotta/10 rounded-full blur-3xl animate-float"></div>
+            <div class="absolute bottom-20 right-10 w-96 h-96 bg-deep-red/10 rounded-full blur-3xl animate-float" style="animation-delay: 2s;"></div>
+        </div>
+        
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
+            <div class="space-y-8 animate-fade-in-up">
+                <div class="inline-block px-4 py-2 bg-terracotta/10 rounded-full text-terracotta font-medium text-sm tracking-wide">
+                    ✦ Styliste à Liège
+                </div>
+                <h1 class="font-serif text-5xl md:text-7xl font-bold leading-tight text-gray-900">
+                    L'élégance <br>
+                    <span class="gradient-text">sur mesure</span>
+                </h1>
+                <p class="text-lg md:text-xl text-gray-600 max-w-lg leading-relaxed">
+                    AZRI Couture vous propose des créations uniques, des retouches professionnelles et la location de caftans d'exception pour sublimer vos moments précieux.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <button onclick="scrollToContact()" class="bg-terracotta hover:bg-terracotta-dark text-white px-8 py-4 rounded-full transition-all transform hover:scale-105 font-medium text-lg shadow-lg shadow-terracotta/30">
+                        Réserver un essai
+                    </button>
+                    <a href="#galerie" class="border-2 border-gray-900 text-gray-900 hover:bg-gray-900 hover:text-white px-8 py-4 rounded-full transition-all font-medium text-lg">
+                        Voir les créations
+                    </a>
+                </div>
+                
+                <div class="flex items-center gap-6 pt-4">
+                    <div class="flex -space-x-3">
+                        <div class="w-12 h-12 rounded-full bg-sand-dark border-2 border-white flex items-center justify-center text-xs font-bold">11+</div>
+                        <div class="w-12 h-12 rounded-full bg-terracotta border-2 border-white"></div>
+                        <div class="w-12 h-12 rounded-full bg-deep-red border-2 border-white"></div>
+                    </div>
+                    <p class="text-sm text-gray-600">Rejoignez nos <span class="font-bold text-gray-900">87+</span> followers sur Instagram</p>
+                </div>
+            </div>
+            
+            <div class="relative lg:h-[600px] flex items-center justify-center">
+                <div class="relative w-full max-w-md aspect-[3/4] rounded-2xl overflow-hidden shadow-2xl transform rotate-3 hover:rotate-0 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent z-10"></div>
+                    <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=800&auto=format&fit=crop&q=80" alt="Caftan élégant" class="w-full h-full object-cover">
+                    <div class="absolute bottom-6 left-6 right-6 z-20 text-white">
+                        <p class="font-serif text-2xl font-bold">Caftan Royal</p>
+                        <p class="text-white/80">Disponible à la location</p>
+                    </div>
+                </div>
+                <div class="absolute -z-10 top-10 right-0 w-64 h-80 bg-sand-dark rounded-2xl transform -rotate-6"></div>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i data-lucide="chevron-down" class="w-6 h-6 text-terracotta"></i>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-gray-900 mb-6">Nos Services</h2>
+                <p class="text-gray-600 text-lg">De la conception à la retouche, nous réalisons toutes vos envies avec passion et précision.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Couture -->
+                <div class="group p-8 rounded-3xl bg-sand hover:bg-terracotta transition-all duration-500 hover-lift cursor-pointer">
+                    <div class="w-16 h-16 bg-terracotta group-hover:bg-white rounded-2xl flex items-center justify-center mb-6 transition-colors">
+                        <i data-lucide="scissors" class="w-8 h-8 text-white group-hover:text-terracotta"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-gray-900 group-hover:text-white mb-4">Couture</h3>
+                    <p class="text-gray-600 group-hover:text-white/90 mb-6">Nous concevons toutes sortes de créations selon vos besoins. Chaque pièce est unique et réalisée sur mesure.</p>
+                    <ul class="space-y-2 text-sm text-gray-500 group-hover:text-white/80">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4"></i> Caftans sur mesure</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4"></i> Tenues traditionnelles</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4"></i> Confection personnalisée</li>
+                    </ul>
+                </div>
+                
+                <!-- Retouches -->
+                <div class="group p-8 rounded-3xl bg-sand hover:bg-terracotta transition-all duration-500 hover-lift cursor-pointer">
+                    <div class="w-16 h-16 bg-terracotta group-hover:bg-white rounded-2xl flex items-center justify-center mb-6 transition-colors">
+                        <i data-lucide="needle" class="w-8 h-8 text-white group-hover:text-terracotta"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-gray-900 group-hover:text-white mb-4">Retouches</h3>
+                    <p class="text-gray-600 group-hover:text-white/90 mb-6">Nous effectuons toutes sortes de retouches pour parfaire vos vêtements et leur donner une seconde vie.</p>
+                    <ul class="space-y-2 text-sm text-gray-500 group-hover:text-white/80">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4"></i> Ajustements</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4"></i> Réparations</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4"></i> Transformations</li>
+                    </ul>
+                </div>
+                
+                <!-- Location -->
+                <div class="group p-8 rounded-3xl bg-sand hover:bg-terracotta transition-all duration-500 hover-lift cursor-pointer">
+                    <div class="w-16 h-16 bg-terracotta group-hover:bg-white rounded-2xl flex items-center justify-center mb-6 transition-colors">
+                        <i data-lucide="gem" class="w-8 h-8 text-white group-hover:text-terracotta"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-gray-900 group-hover:text-white mb-4">Location Caftan</h3>
+                    <p class="text-gray-600 group-hover:text-white/90 mb-6">Toutes nos robes sont à la location pour vos événements spéciaux. Caution requise.</p>
+                    <ul class="space-y-2 text-sm text-gray-500 group-hover:text-white/80">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4"></i> Large choix de modèles</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4"></i> Essayage sur RDV</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4"></i> Tenues d'exception</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Info Section -->
+    <section id="location" class="py-24 bg-gradient-to-br from-deep-red to-terracotta-dark text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-0 left-0 w-full h-full" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 40px 40px;"></div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="font-serif text-4xl md:text-5xl font-bold mb-6">Location de Caftans</h2>
+                    <p class="text-xl text-white/90 mb-8 leading-relaxed">
+                        Pour vos mariages, fêtes et cérémonies, louez des caftans d'exception sans compromis sur l'élégance.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="calendar" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg">Essayage sur rendez-vous</h4>
+                                <p class="text-white/80">Prenez rendez-vous par message privé pour essayer nos modèles</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="shield-check" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg">Caution sécurisée</h4>
+                                <p class="text-white/80">Une caution est versée pour chaque location et restituée après retour</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="sparkles" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg">Entretien professionnel</h4>
+                                <p class="text-white/80">Toutes nos robes sont nettoyées et préparées entre chaque location</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="space-y-4 mt-8">
+                        <div class="image-reveal rounded-2xl overflow-hidden h-64">
+                            <img src="https://images.unsplash.com/photo-1539008835657-9e8e9680c956?w=600&auto=format&fit=crop&q=80" alt="Caftan bleu" class="w-full h-full object-cover">
+                        </div>
+                        <div class="image-reveal rounded-2xl overflow-hidden h-48">
+                            <img src="https://images.unsplash.com/photo-1594633313593-bab3825d0caf?w=600&auto=format&fit=crop&q=80" alt="Caftan noir" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="image-reveal rounded-2xl overflow-hidden h-48">
+                            <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&auto=format&fit=crop&q=80" alt="Caftan rouge" class="w-full h-full object-cover">
+                        </div>
+                        <div class="image-reveal rounded-2xl overflow-hidden h-64">
+                            <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600&auto=format&fit=crop&q=80" alt="Caftan vert" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="galerie" class="py-24 bg-sand">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+                <div>
+                    <h2 class="font-serif text-4xl md:text-5xl font-bold text-gray-900 mb-4">Nos Créations</h2>
+                    <p class="text-gray-600 text-lg">Découvrez nos dernières réalisations</p>
+                </div>
+                <a href="https://instagram.com/azri.couture" target="_blank" class="mt-4 md:mt-0 flex items-center gap-2 text-terracotta hover:text-terracotta-dark font-medium">
+                    Voir plus sur Instagram <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </a>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                <div class="image-reveal rounded-2xl overflow-hidden aspect-[3/4] group relative cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600&auto=format&fit=crop&q=80" alt="Création 1" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                        <span class="text-white font-medium">Caftan Royal Bleu</span>
+                    </div>
+                </div>
+                <div class="image-reveal rounded-2xl overflow-hidden aspect-[3/4] group relative cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1539008835657-9e8e9680c956?w=600&auto=format&fit=crop&q=80" alt="Création 2" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                        <span class="text-white font-medium">Ensemble Velours</span>
+                    </div>
+                </div>
+                <div class="image-reveal rounded-2xl overflow-hidden aspect-[3/4] group relative cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&auto=format&fit=crop&q=80" alt="Création 3" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                        <span class="text-white font-medium">Caftan Brodé</span>
+                    </div>
+                </div>
+                <div class="image-reveal rounded-2xl overflow-hidden aspect-[3/4] group relative cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1594633313593-bab3825d0caf?w=600&auto=format&fit=crop&q=80" alt="Création 4" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                        <span class="text-white font-medium">Tenue de Soirée</span>
+                    </div>
+                </div>
+                <div class="image-reveal rounded-2xl overflow-hidden aspect-[3/4] group relative cursor-pointer md:col-span-2">
+                    <img src="https://images.unsplash.com/photo-1550614000-4b9519e02a48?w=800&auto=format&fit=crop&q=80" alt="Création 5" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                        <span class="text-white font-medium">Collection Automne</span>
+                    </div>
+                </div>
+                <div class="image-reveal rounded-2xl overflow-hidden aspect-[3/4] group relative cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?w=600&auto=format&fit=crop&q=80" alt="Création 6" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                        <span class="text-white font-medium">Caftan Noir Or</span>
+                    </div>
+                </div>
+                <div class="image-reveal rounded-2xl overflow-hidden aspect-[3/4] group relative cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=600&auto=format&fit=crop&q=80" alt="Création 7" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                        <span class="text-white font-medium">Modèle Exclusif</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-gray-900 mb-6">Comment ça marche ?</h2>
+                <p class="text-gray-600 text-lg">Un processus simple et élégant pour votre tenue parfaite</p>
+            </div>
+            
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="text-center group">
+                    <div class="w-20 h-20 mx-auto bg-sand rounded-full flex items-center justify-center mb-6 group-hover:bg-terracotta group-hover:text-white transition-all duration-300">
+                        <span class="font-serif text-3xl font-bold">1</span>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold mb-2">Contact</h3>
+                    <p class="text-gray-600 text-sm">Envoyez-nous un message privé pour exprimer vos besoins</p>
+                </div>
+                
+                <div class="text-center group">
+                    <div class="w-20 h-20 mx-auto bg-sand rounded-full flex items-center justify-center mb-6 group-hover:bg-terracotta group-hover:text-white transition-all duration-300">
+                        <span class="font-serif text-3xl font-bold">2</span>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold mb-2">Rendez-vous</h3>
+                    <p class="text-gray-600 text-sm">Fixez un créneau pour l'essayage ou la prise de mesures</p>
+                </div>
+                
+                <div class="text-center group">
+                    <div class="w-20 h-20 mx-auto bg-sand rounded-full flex items-center justify-center mb-6 group-hover:bg-terracotta group-hover:text-white transition-all duration-300">
+                        <span class="font-serif text-3xl font-bold">3</span>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold mb-2">Création</h3>
+                    <p class="text-gray-600 text-sm">Nous réalisons votre pièce avec soin et précision</p>
+                </div>
+                
+                <div class="text-center group">
+                    <div class="w-20 h-20 mx-auto bg-sand rounded-full flex items-center justify-center mb-6 group-hover:bg-terracotta group-hover:text-white transition-all duration-300">
+                        <span class="font-serif text-3xl font-bold">4</span>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold mb-2">Livraison</h3>
+                    <p class="text-gray-600 text-sm">Récupérez votre tenue prête à porter pour votre événement</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-gray-900 text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-20">
+            <div class="absolute top-0 right-0 w-96 h-96 bg-terracotta rounded-full blur-3xl"></div>
+            <div class="absolute bottom-0 left-0 w-96 h-96 bg-deep-red rounded-full blur-3xl"></div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16">
+                <div>
+                    <h2 class="font-serif text-4xl md:text-5xl font-bold mb-6">Prenons contact</h2>
+                    <p class="text-gray-400 text-lg mb-8">
+                        Prête à briller lors de votre prochain événement ? Contactez-nous pour un devis personnalisé ou pour réserver votre créneau d'essayage.
+                    </p>
+                    
+                    <div class="space-y-6 mb-8">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center">
+                                <i data-lucide="map-pin" class="w-5 h-5 text-terracotta"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-400">Localisation</p>
+                                <p class="font-medium">Liège, Belgique</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center">
+                                <i data-lucide="instagram" class="w-5 h-5 text-terracotta"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-400">Instagram</p>
+                                <a href="https://instagram.com/azri.couture" target="_blank" class="font-medium hover:text-terracotta transition-colors">@azri.couture</a>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center">
+                                <i data-lucide="message-circle" class="w-5 h-5 text-terracotta"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-400">Prise de RDV</p>
+                                <p class="font-medium">Par message privé Instagram</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="https://instagram.com/azri.couture" target="_blank" class="inline-flex items-center gap-3 bg-gradient-to-r from-terracotta to-terracotta-light hover:from-terracotta-light hover:to-terracotta text-white px-8 py-4 rounded-full transition-all transform hover:scale-105 font-medium text-lg">
+                        <i data-lucide="instagram" class="w-6 h-6"></i>
+                        Envoyer un message
+                    </a>
+                </div>
+                
+                <div class="bg-white/5 backdrop-blur-lg rounded-3xl p-8 border border-white/10">
+                    <h3 class="font-serif text-2xl font-bold mb-6">Demande de renseignements</h3>
+                    <form class="space-y-4" onsubmit="handleSubmit(event)">
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm text-gray-400 mb-2">Prénom</label>
+                                <input type="text" class="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-terracotta transition-colors" placeholder="Votre prénom">
+                            </div>
+                            <div>
+                                <label class="block text-sm text-gray-400 mb-2">Nom</label>
+                                <input type="text" class="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-terracotta transition-colors" placeholder="Votre nom">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm text-gray-400 mb-2">Email</label>
+                            <input type="email" class="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-terracotta transition-colors" placeholder="votre@email.com">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm text-gray-400 mb-2">Type de demande</label>
+                            <select class="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-terracotta transition-colors">
+                                <option value="" class="bg-gray-900">Sélectionnez...</option>
+                                <option value="couture" class="bg-gray-900">Couture sur mesure</option>
+                                <option value="location" class="bg-gray-900">Location caftan</option>
+                                <option value="retouche" class="bg-gray-900">Retouches</option>
+                                <option value="autre" class="bg-gray-900">Autre demande</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm text-gray-400 mb-2">Message</label>
+                            <textarea rows="4" class="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-terracotta transition-colors resize-none" placeholder="Décrivez votre projet..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-terracotta hover:bg-terracotta-light text-white font-medium py-4 rounded-xl transition-all transform hover:scale-[1.02]">
+                            Envoyer la demande
+                        </button>
+                        
+                        <p class="text-xs text-gray-500 text-center mt-4">
+                            * Ce formulaire vous redirigera vers Instagram pour finaliser votre demande
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-terracotta to-deep-red rounded-full flex items-center justify-center text-white font-serif font-bold">
+                        A
+                    </div>
+                    <span class="font-serif text-2xl font-bold tracking-wider">AZRI COUTURE</span>
+                </div>
+                
+                <div class="flex gap-6 text-sm text-gray-400">
+                    <a href="#" class="hover:text-white transition-colors">Mentions légales</a>
+                    <a href="#" class="hover:text-white transition-colors">Politique de confidentialité</a>
+                    <a href="#" class="hover:text-white transition-colors">CGV</a>
+                </div>
+                
+                <div class="flex gap-4">
+                    <a href="https://instagram.com/azri.couture" target="_blank" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-terracotta transition-colors">
+                        <i data-lucide="instagram" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-terracotta transition-colors">
+                        <i data-lucide="facebook" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-terracotta transition-colors">
+                        <i data-lucide="mail" class="w-5 h-5"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="mt-8 pt-8 border-t border-white/10 text-center text-gray-500 text-sm">
+                <p>&copy; 2024 AZRI Couture. Tous droits réservés. Styliste à Liège, Belgique.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+        
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-white/90', 'backdrop-blur-md', 'shadow-sm');
+                navbar.classList.remove('bg-transparent');
+            } else {
+                navbar.classList.remove('bg-white/90', 'backdrop-blur-md', 'shadow-sm');
+                navbar.classList.add('bg-transparent');
+            }
+        });
+        
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+        
+        // Smooth scroll to contact
+        function scrollToContact() {
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Form submission
+        function handleSubmit(e) {
+            e.preventDefault();
+            // Redirection vers Instagram pour le contact
+            window.open('https://instagram.com/azri.couture', '_blank');
+        }
+        
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in-up');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+        
+        // Observe all cards and sections
+        document.querySelectorAll('.hover-lift, .group').forEach((el) => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
